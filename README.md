@@ -8,7 +8,7 @@ Most fraud/anomaly detection demos apply one global rule to every transaction. I
 
 ## Dataset
 
-A synthetic e-commerce transaction dataset (3,000 customers, ~42,000 transactions) generated specifically for this project to guarantee genuine repeat-customer purchase history — a real prerequisite for per-customer baselining that off-the-shelf fraud datasets (which are typically a single transaction per customer) don't provide. 150 transactions were deliberately injected with realistic fraud patterns (elevated amounts, odd hours, unfamiliar locations) tied to real customer profiles, providing ground-truth labels to validate the model against.
+A synthetic e-commerce transaction dataset (3,000 customers, ~42,000 transactions) generated specifically for this project to guarantee genuine repeat-customer purchase history,  a real prerequisite for per-customer baselining that off-the-shelf fraud datasets (which are typically a single transaction per customer) don't provide. 150 transactions were deliberately injected with realistic fraud patterns (elevated amounts, odd hours, unfamiliar locations) tied to real customer profiles, providing ground-truth labels to validate the model against.
 
 ## Model
 
