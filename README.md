@@ -1,4 +1,4 @@
-# Real-Time E-Commerce Anomaly Detection — API
+# Real-Time E-Commerce Anomaly Detection  API
 
 A FastAPI backend that detects anomalous e-commerce transactions in real time using per-customer behavioral baselines and an Isolation Forest model, streamed live to clients over WebSocket.
 
@@ -8,7 +8,7 @@ Most fraud/anomaly detection demos apply one global rule to every transaction. I
 
 ## Dataset
 
-A synthetic e-commerce transaction dataset (3,000 customers, ~42,000 transactions) generated specifically for this project to guarantee genuine repeat-customer purchase history — a real prerequisite for per-customer baselining that off-the-shelf fraud datasets (which are typically single-transaction-per-customer) don't provide. 150 transactions were deliberately injected with realistic fraud patterns (elevated amount, odd hour, unfamiliar location) tied to real customer profiles, giving a ground-truth label to validate the model against.
+A synthetic e-commerce transaction dataset (3,000 customers, ~42,000 transactions) generated specifically for this project to guarantee genuine repeat-customer purchase history — a real prerequisite for per-customer baselining that off-the-shelf fraud datasets (which are typically a single transaction per customer) don't provide. 150 transactions were deliberately injected with realistic fraud patterns (elevated amounts, odd hours, unfamiliar locations) tied to real customer profiles, providing ground-truth labels to validate the model against.
 
 ## Model
 
@@ -55,5 +55,5 @@ Paired with a live dashboard: [ecommerce-anomaly-detection-ui](https://github.co
 
 ## Notes on Design Trade-offs
 
-- Per-customer baseline statistics are precomputed and stored as a lookup table (`customer_baselines.json`) rather than queried from a live database, keeping the demo simple — a production system would use a proper database with continuously updating baselines.
-- Runtime state (active threshold, running totals, request log) is held in memory rather than persisted, so it resets on service restart — a known and acceptable limitation for a demo/portfolio deployment, documented here rather than hidden.
+- Per-customer baseline statistics are precomputed and stored as a lookup table (`customer_baselines.json`) rather than queried from a live database, keeping the demo simple;  a production system would use a proper database with continuously updating baselines.
+- Runtime state (active threshold, running totals, request log) is held in memory rather than persisted, so it resets on service restart a known and acceptable limitation for a demo/portfolio deployment, documented here rather than hidden.
