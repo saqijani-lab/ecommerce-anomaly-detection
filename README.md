@@ -4,7 +4,7 @@ A FastAPI backend that detects anomalous e-commerce transactions in real time us
 
 ## Problem This Solves
 
-Most fraud/anomaly detection demos apply one global rule to every transaction. In reality, a $500 purchase is completely normal for one customer and highly suspicious for another. This project builds a system that learns each customer's own typical behavior — spend level, usual hour, usual location — and flags transactions that deviate from *that specific customer's* pattern, not a one-size-fits-all threshold.
+Most fraud/anomaly detection demos apply one global rule to every transaction. In reality, a $500 purchase is completely normal for one customer and highly suspicious for another. This project builds a system that learns each customer's own typical behavior  spend level, usual hour, usual location and flags transactions that deviate from *that specific customer's* pattern, not a one-size-fits-all threshold.
 
 ## Dataset
 
@@ -13,11 +13,11 @@ A synthetic e-commerce transaction dataset (3,000 customers, ~42,000 transaction
 ## Model
 
 An unsupervised **Isolation Forest**, trained on five engineered features per transaction:
-- `amount_deviation` — how many standard deviations this transaction's amount is from the customer's own historical average (floored to prevent instability for customers with limited history)
-- `is_unusual_hour` — whether the transaction falls outside a ±2 hour window of the customer's typical shopping time
-- `is_unusual_location` — whether the transaction location differs from the customer's last known location
-- `is_new_device` — whether this is a device not previously seen for this customer
-- `Transaction Amount` — the raw amount, included alongside the deviation score
+- `amount_deviation`  how many standard deviations this transaction's amount is from the customer's own historical average (floored to prevent instability for customers with limited history)
+- `is_unusual_hour`  whether the transaction falls outside a ±2 hour window of the customer's typical shopping time
+- `is_unusual_location` whether the transaction location differs from the customer's last known location
+- `is_new_device`  whether this is a device not previously seen for this customer
+- `Transaction Amount`  the raw amount, included alongside the deviation score
 
 **Validated performance:** 100% recall on all 123 known injected fraud cases in the held-out evaluation, with a clean score separation between normal transactions (mean anomaly score ≈0.45) and fraud transactions (mean ≈0.80).
 
